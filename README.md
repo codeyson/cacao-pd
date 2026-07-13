@@ -89,7 +89,10 @@ cacao-pd/
 │   ├── App.jsx           # Router setup
 │   └── index.css         # Theme tokens, animations, glass utilities
 ├── docs/
-│   └── GUIDE.md          # Full step-by-step project guide
+│   ├── GUIDE.md          # Full step-by-step project guide
+│   └── screenshots/      # README preview images
+├── scripts/
+│   └── capture-screenshots.mjs
 ├── index.html
 ├── vite.config.js
 └── package.json
@@ -130,10 +133,24 @@ Cacao Beans → Fermentation Box (IoT sensors)
 
 ## Screenshots
 
-Place the dev server side by side with the dashboard to demo both views:
+### Landing page
 
-- **Landing** — hero with fermentation chamber visualization and floating tech indicators
-- **Dashboard** — radial gauges, live charts, AI bean feed, batch quality report
+![CacaoAI landing page — hero with fermentation chamber and HUD overlays](docs/screenshots/landing-desktop.png)
+
+### Dashboard
+
+![CacaoAI system dashboard — fermentation monitoring, AI sorting, and analytics](docs/screenshots/dashboard-desktop.png)
+
+### Mobile
+
+![CacaoAI landing page on mobile](docs/screenshots/landing-mobile.png)
+
+To regenerate screenshots after UI changes:
+
+```bash
+npm run build
+npm run screenshots
+```
 
 ---
 

@@ -133,7 +133,9 @@ VITE v8.x.x  ready in XXX ms
 ➜  Local:   http://localhost:5173/
 ```
 
-Open **http://localhost:5173/** in your browser.
+Open **http://localhost:5173/** in your browser. You should see the landing page hero:
+
+![Landing page preview](../docs/screenshots/landing-desktop.png)
 
 The page hot-reloads when you edit files in `src/`.
 
@@ -181,6 +183,8 @@ Mission statement, key stats, and five benefits (quality, labor, speed, consiste
 ## Step 5 — Explore the Dashboard
 
 Navigate to **http://localhost:5173/dashboard** or click **View Dashboard**.
+
+![Dashboard preview](../docs/screenshots/dashboard-desktop.png)
 
 ### Fermentation Monitoring Panel
 
