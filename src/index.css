@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cacao-950: #1a0f0a;
+  --color-cacao-900: #2b1a12;
+  --color-cacao-800: #3d2618;
+  --color-cacao-700: #523220;
+  --color-amber-gold: #e8a33d;
+  --color-amber-light: #f5c76a;
+  --color-forest: #2f6b3f;
+  --color-forest-light: #3d8a52;
+  --color-cream: #f5ead9;
+  --color-cream-dark: #e8dcc8;
+  --color-metallic: #8a7a6a;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased;
+    @apply bg-cream text-cacao-900;
+    @apply dark:bg-cacao-950 dark:text-cream;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl border border-white/10;
+    @apply bg-white/60 dark:bg-cacao-900/40;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl border border-amber-gold/20;
+    @apply bg-cacao-900/70 dark:bg-cacao-950/80;
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 40px rgba(232, 163, 61, 0.15);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 30px rgba(47, 107, 63, 0.2);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-amber-gold to-amber-light bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-20 lg:py-28;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+@keyframes conveyor {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scan-line 2.5s linear infinite;
+}
+
+.animate-conveyor {
+  animation: conveyor 8s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
